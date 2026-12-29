@@ -1,85 +1,77 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Dear Kamran - Blogs</title>
+<title>Dear Kamran - Knowledge Blog</title>
 <style>
-body { margin:0; font-family: Arial; background:#FFF7ED; color:#111; }
-header { background: linear-gradient(90deg, #7C3AED, #EC4899, #F97316); color:white; padding:16px; text-align:center; font-size:24px; font-weight:bold; }
-.hero { background: linear-gradient(135deg, #4F46E5, #EC4899); color:white; padding:50px 20px; text-align:center; }
-.hero h1 { font-size:40px; margin:0; }
-.hero p { font-size:18px; opacity:0.95; }
-.btn { background:white; color:#7C3AED; padding:13px 28px; border:none; font-size:17px; font-weight:bold; border-radius:30px; }
-.menu { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; padding:15px; }
-.menu span { background:white; border:1px solid #ddd; padding:8px 16px; border-radius:20px; font-size:14px; font-weight:bold; }
-.blogs { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; padding:20px; }
-.card { background:white; width:300px; border-radius:16px; overflow:hidden; box-shadow:0 5px 20px rgba(0,0,0,0.1); }
-.card-top { height:120px; padding:20px; color:white; font-size:22px; font-weight:bold; }
-.c1 { background: linear-gradient(135deg, #F59E0B, #EF4444); }
-.c2 { background: linear-gradient(135deg, #10B981, #059669); }
-.c3 { background: linear-gradient(135deg, #3B82F6, #7C3AED); }
-.card-body { padding:18px; text-align:left; }
-.card-body p { color:#555; font-size:15px; }
-.read { color:#7C3AED; font-weight:bold; }
-.about { background:white; margin:20px; padding:22px; border-radius:16px; }
-footer { background:#111827; color:white; text-align:center; padding:18px; }
+body { margin:0; font-family: Arial, sans-serif; background:#ffffff; color:#202122; }
+.top { display:flex; justify-content:space-between; align-items:center; padding:12px 20px; border-bottom:1px solid #ccc; }
+.logo { font-size:26px; font-weight:bold; }
+.logo span { color:#3366CC; }
+.search input { padding:8px 12px; width:220px; border:1px solid #aaa; }
+.search button { padding:8px 14px; background:#3366CC; color:white; border:none; }
+.main { display:flex; }
+.sidebar { width:200px; border-right:1px solid #ccc; padding:20px; background:#F8F9FA; }
+.sidebar h3 { font-size:15px; }
+.sidebar a { display:block; color:#3366CC; text-decoration:none; margin:10px 0; font-size:15px; }
+.content { flex:1; padding:25px 35px; }
+.content h1 { font-size:34px; border-bottom:1px solid #ccc; padding-bottom:10px; }
+.article { border-bottom:1px solid #ddd; padding:18px 0; }
+.article h2 { color:#3366CC; margin:0; font-size:22px; }
+.article p { color:#444; line-height:1.6; }
+.read { color:#3366CC; font-weight:bold; }
+.about-box { background:#F8F9FA; border:1px solid #ccc; padding:20px; margin-top:25px; }
+footer { border-top:1px solid #ccc; text-align:center; padding:15px; color:#666; font-size:13px; }
+@media(max-width:700px){ .sidebar{display:none;} .search input{width:120px;} }
 </style>
 </head>
 <body>
 
-<header>DEAR KAMRAN • BLOGS</header>
-
-<div class="hero">
-<h1>Learn. Read. Grow.</h1>
-<p>Simple blogs about Trading, Money and Life. In Easy English.</p>
-<br>
-<button class="btn">Start Reading</button>
+<div class="top">
+<div class="logo">Dear <span>Kamran</span></div>
+<div class="search"><input type="text" placeholder="Search blogs..."><button>Search</button></div>
 </div>
 
-<div class="menu">
-<span>All</span>
-<span>Trading</span>
-<span>Money</span>
-<span>Life</span>
-<span>Motivation</span>
+<div class="main">
+<div class="sidebar">
+<h3>Contents</h3>
+<a href="#">Home</a>
+<a href="#">Trading</a>
+<a href="#">Money</a>
+<a href="#">Life</a>
+<a href="#">About This Website</a>
 </div>
 
-<div class="blogs">
+<div class="content">
+<h1>Welcome to Dear Kamran</h1>
+<p>A simple knowledge website. Easy English. Real information. No fake promises.</p>
 
-<div class="card">
-<div class="card-top c1">What is Trading?</div>
-<div class="card-body">
-<h3>What is Trading? Learn From Zero</h3>
-<p>Trading means buying and selling. Learn it in simple words, no difficult English.</p>
-<p class="read">Read Blog →</p>
-</div>
-</div>
-
-<div class="card">
-<div class="card-top c2">Gold Rate</div>
-<div class="card-body">
-<h3>Why Gold Price Goes Up And Down?</h3>
-<p>Everyone asks this question. Here is the simple answer in 2 minutes.</p>
-<p class="read">Read Blog →</p>
-</div>
+<div class="article">
+<h2>What is Trading?</h2>
+<p>Trading means buying and selling in the market. People trade currency, gold, crypto and stocks. In this blog, you will learn trading from zero, in simple words.</p>
+<p class="read">Read Full Article →</p>
 </div>
 
-<div class="card">
-<div class="card-top c3">My Story</div>
-<div class="card-body">
-<h3>How I Made My First Website</h3>
-<p>I had no knowledge. I started step by step and made my website LIVE.</p>
-<p class="read">Read Blog →</p>
+<div class="article">
+<h2>Why Does Gold Price Go Up and Down?</h2>
+<p>Gold price changes because of dollar, news, war, and demand. This article explains it in 2 minutes, without difficult English.</p>
+<p class="read">Read Full Article →</p>
 </div>
+
+<div class="article">
+<h2>How This Website Was Made</h2>
+<p>This website was made step by step, from zero knowledge to a live website on the internet. This article shows the full journey.</p>
+<p class="read">Read Full Article →</p>
+</div>
+
+<div class="about-box">
+<h2>About This Website</h2>
+<p>This website is made for learning. It provides simple blogs about Trading, Money and Life. The goal of this website is to explain difficult topics in easy English, so everyone can understand.</p>
 </div>
 
 </div>
-
-<div class="about">
-<h2>About Me</h2>
-<p>My name is Kamran. I love Trading, Websites and New Ideas. This website is my journey. I will share everything I learn here.</p>
 </div>
 
-<footer>Made by Kamran | 2026 | All Rights Reserved</footer>
+<footer>Dear Kamran | Knowledge Blog | 2026</footer>
 
 </body>
 </html>
