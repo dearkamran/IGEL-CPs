@@ -1,77 +1,95 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Dear Kamran - Knowledge Blog</title>
+<title>Dear Kamran / X</title>
 <style>
-body { margin:0; font-family: Arial, sans-serif; background:#ffffff; color:#202122; }
-.top { display:flex; justify-content:space-between; align-items:center; padding:12px 20px; border-bottom:1px solid #ccc; }
-.logo { font-size:26px; font-weight:bold; }
-.logo span { color:#3366CC; }
-.search input { padding:8px 12px; width:220px; border:1px solid #aaa; }
-.search button { padding:8px 14px; background:#3366CC; color:white; border:none; }
-.main { display:flex; }
-.sidebar { width:200px; border-right:1px solid #ccc; padding:20px; background:#F8F9FA; }
-.sidebar h3 { font-size:15px; }
-.sidebar a { display:block; color:#3366CC; text-decoration:none; margin:10px 0; font-size:15px; }
-.content { flex:1; padding:25px 35px; }
-.content h1 { font-size:34px; border-bottom:1px solid #ccc; padding-bottom:10px; }
-.article { border-bottom:1px solid #ddd; padding:18px 0; }
-.article h2 { color:#3366CC; margin:0; font-size:22px; }
-.article p { color:#444; line-height:1.6; }
-.read { color:#3366CC; font-weight:bold; }
-.about-box { background:#F8F9FA; border:1px solid #ccc; padding:20px; margin-top:25px; }
-footer { border-top:1px solid #ccc; text-align:center; padding:15px; color:#666; font-size:13px; }
-@media(max-width:700px){ .sidebar{display:none;} .search input{width:120px;} }
+body { margin:0; font-family: Arial; background:black; color:white; }
+.layout { display:flex; max-width:1200px; margin:auto; }
+.left { width:240px; border-right:1px solid #2F3336; padding:20px; position:sticky; top:0; height:100vh; }
+.logo { font-size:36px; font-weight:bold; margin-bottom:25px; }
+.menu div { font-size:20px; padding:12px 10px; font-weight:bold; }
+.post-btn { background:#1D9BF0; color:white; width:100%; padding:14px; border:none; border-radius:30px; font-size:17px; font-weight:bold; margin-top:15px; }
+.center { flex:1; border-right:1px solid #2F3336; }
+.tabs { display:flex; border-bottom:1px solid #2F3336; }
+.tabs div { flex:1; text-align:center; padding:16px; font-weight:bold; }
+.tabs .active { border-bottom:4px solid #1D9BF0; }
+.tweet { padding:18px; border-bottom:1px solid #2F3336; }
+.name { font-weight:bold; }
+.user { color:#71767B; font-weight:normal; }
+.tweet p { line-height:1.5; font-size:16px; color:#E7E9EA; }
+.icons { display:flex; gap:40px; color:#71767B; margin-top:12px; font-size:14px; }
+.right { width:300px; padding:20px; }
+.search { background:#202327; padding:12px 16px; border-radius:30px; color:#71767B; }
+.trend-box { background:#16181C; border-radius:16px; padding:16px; margin-top:20px; }
+.trend-box h2 { margin-top:0; font-size:20px; }
+.trend { padding:10px 0; }
+.trend small { color:#71767B; }
+.trend b { display:block; }
+.about { background:#16181C; border-radius:16px; padding:16px; margin-top:20px; color:#E7E9EA; line-height:1.5; }
+@media(max-width:900px){ .right{display:none;} .left{width:70px;} .menu div{font-size:0;} .menu div::first-letter{font-size:22px;} }
 </style>
 </head>
 <body>
 
-<div class="top">
-<div class="logo">Dear <span>Kamran</span></div>
-<div class="search"><input type="text" placeholder="Search blogs..."><button>Search</button></div>
+<div class="layout">
+
+<div class="left">
+<div class="logo">𝕏</div>
+<div class="menu">
+<div>🏠 Home</div>
+<div>🔍 Explore</div>
+<div>🔔 Notifications</div>
+<div>✉️ Messages</div>
+<div>🔖 Bookmarks</div>
+<div>👤 Profile</div>
+</div>
+<button class="post-btn">Post</button>
 </div>
 
-<div class="main">
-<div class="sidebar">
-<h3>Contents</h3>
-<a href="#">Home</a>
-<a href="#">Trading</a>
-<a href="#">Money</a>
-<a href="#">Life</a>
-<a href="#">About This Website</a>
+<div class="center">
+<div class="tabs">
+<div class="active">For You</div>
+<div>Following</div>
 </div>
 
-<div class="content">
-<h1>Welcome to Dear Kamran</h1>
-<p>A simple knowledge website. Easy English. Real information. No fake promises.</p>
-
-<div class="article">
-<h2>What is Trading?</h2>
-<p>Trading means buying and selling in the market. People trade currency, gold, crypto and stocks. In this blog, you will learn trading from zero, in simple words.</p>
-<p class="read">Read Full Article →</p>
+<div class="tweet">
+<div class="name">Dear Kamran <span class="user">@dearkamran • 2h</span></div>
+<p><b>What is Trading? Learn From Zero</b><br><br>Trading means buying and selling in the market. No difficult English. No fake promises. Just simple learning for everyone.</p>
+<div class="icons"><span>💬 24</span><span>🔁 12</span><span>❤️ 108</span><span>📊 5.2K</span></div>
 </div>
 
-<div class="article">
-<h2>Why Does Gold Price Go Up and Down?</h2>
-<p>Gold price changes because of dollar, news, war, and demand. This article explains it in 2 minutes, without difficult English.</p>
-<p class="read">Read Full Article →</p>
+<div class="tweet">
+<div class="name">Dear Kamran <span class="user">@dearkamran • 5h</span></div>
+<p><b>Why Does Gold Price Go Up And Down?</b><br><br>Dollar, news, war and demand. This is the simple reason. Full blog is coming soon.</p>
+<div class="icons"><span>💬 18</span><span>🔁 9</span><span>❤️ 86</span><span>📊 3.8K</span></div>
 </div>
 
-<div class="article">
-<h2>How This Website Was Made</h2>
-<p>This website was made step by step, from zero knowledge to a live website on the internet. This article shows the full journey.</p>
-<p class="read">Read Full Article →</p>
-</div>
-
-<div class="about-box">
-<h2>About This Website</h2>
-<p>This website is made for learning. It provides simple blogs about Trading, Money and Life. The goal of this website is to explain difficult topics in easy English, so everyone can understand.</p>
+<div class="tweet">
+<div class="name">Dear Kamran <span class="user">@dearkamran • 1d</span></div>
+<p><b>How This Website Was Made</b><br><br>From zero knowledge to a live website. Step by step, everything is shared here.</p>
+<div class="icons"><span>💬 41</span><span>🔁 20</span><span>❤️ 210</span><span>📊 9.1K</span></div>
 </div>
 
 </div>
+
+<div class="right">
+<div class="search">Search</div>
+
+<div class="trend-box">
+<h2>What's happening</h2>
+<div class="trend"><small>Trading • Trending</small><b>#Gold</b><small>12.5K posts</small></div>
+<div class="trend"><small>Money • Trending</small><b>#Trading</b><small>8,240 posts</small></div>
+<div class="trend"><small>Life • Trending</small><b>#Motivation</b><small>5,102 posts</small></div>
 </div>
 
-<footer>Dear Kamran | Knowledge Blog | 2026</footer>
+<div class="about">
+<b>About This Website</b>
+<p>This website is for simple learning about Trading, Money and Life in easy English.</p>
+</div>
+
+</div>
+
+</div>
 
 </body>
 </html>
