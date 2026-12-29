@@ -4,21 +4,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dear Kamran - Blogs</title>
 <style>
+*{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#0B0B0F;color:white}
-.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;position:sticky;top:0;background:rgba(11,11,15,0.9);backdrop-filter:blur(10px);border-bottom:1px solid #222}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;position:sticky;top:0;background:rgba(11,11,15,0.95);border-bottom:1px solid #222;z-index:10}
 .logo{font-size:22px;font-weight:bold}
 .logo span{color:#FFD700}
-.icons{font-size:20px}
-.stories{display:flex;gap:16px;overflow-x:auto;padding:18px 20px}
+.main{display:flex;max-width:1200px;margin:auto;gap:20px;padding:0 16px}
+.leftbar{width:220px;padding-top:20px;display:block}
+.leftbar div{padding:12px 10px;font-size:17px;font-weight:bold;border-radius:10px}
+.leftbar .active{background:#1C1C22}
+.feed{flex:1;max-width:680px;margin:auto;padding:10px 0 90px}
+.rightbar{width:300px;padding-top:20px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:16px 0}
 .story{text-align:center;min-width:70px}
 .circle{width:64px;height:64px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#FFD700,#FF2E93,#7C3AED);margin:auto}
 .circle div{width:100%;height:100%;background:#16161D;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
 .story p{font-size:13px;margin:6px 0}
-.feed{max-width:640px;margin:auto;padding:10px 16px 90px}
-.card{background:#16161D;border:1px solid #26262E;border-radius:20px;overflow:hidden;margin-bottom:22px}
+.card{background:#16161D;border:1px solid #26262E;border-radius:20px;overflow:hidden;margin-bottom:22px;width:100%}
 .card-head{display:flex;align-items:center;gap:10px;padding:14px}
 .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(45deg,#FFD700,#FF2E93);display:flex;align-items:center;justify-content:center;font-weight:bold;color:black}
-.cover{height:200px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;text-align:center;padding:20px}
+.cover{height:220px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;text-align:center;padding:20px;width:100%}
 .c1{background:linear-gradient(135deg,#F59E0B,#EF4444)}
 .c2{background:linear-gradient(135deg,#10B981,#0EA5E9)}
 .c3{background:linear-gradient(135deg,#7C3AED,#EC4899)}
@@ -26,17 +31,41 @@ body{margin:0;font-family:Arial;background:#0B0B0F;color:white}
 .body h2{margin:0 0 8px;font-size:21px}
 .body p{color:#C9C9D1;line-height:1.6}
 .actions{display:flex;gap:22px;padding:0 16px 16px;font-size:20px}
-.read{background:#FFD700;color:black;border:none;padding:10px 18px;border-radius:20px;font-weight:bold}
-.about{background:#16161D;border:1px solid #26262E;border-radius:20px;padding:20px;line-height:1.6;color:#E7E7EC}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(11,11,15,0.95);border-top:1px solid #222;display:flex;justify-content:space-around;padding:14px;font-size:22px}
+.read{background:#FFD700;color:black;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
+.side-box{background:#16161D;border:1px solid #26262E;border-radius:20px;padding:18px;margin-bottom:16px;line-height:1.6}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0B0B0F;border-top:1px solid #222;display:none;justify-content:space-around;padding:14px;font-size:22px;z-index:10}
+
+@media(max-width:1000px){
+.leftbar{display:none}
+.rightbar{display:none}
+.feed{max-width:100%}
+}
+@media(max-width:700px){
+.bottom{display:flex}
+.feed{padding-bottom:90px}
+.cover{height:190px;font-size:24px}
+}
 </style>
 </head>
 <body>
 
 <div class="top">
 <div class="logo">Dear <span>Kamran</span></div>
-<div class="icons">🔍 &nbsp; 🔔</div>
+<div>🔍 &nbsp; 🔔</div>
 </div>
+
+<div class="main">
+
+<div class="leftbar">
+<div class="active">🏠 Home</div>
+<div>📈 Trading</div>
+<div>🥇 Gold</div>
+<div>💰 Money</div>
+<div>🌿 Life</div>
+<div>🔖 Saved</div>
+</div>
+
+<div class="feed">
 
 <div class="stories">
 <div class="story"><div class="circle"><div>📈</div></div><p>Trading</p></div>
@@ -45,8 +74,6 @@ body{margin:0;font-family:Arial;background:#0B0B0F;color:white}
 <div class="story"><div class="circle"><div>🌿</div></div><p>Life</p></div>
 <div class="story"><div class="circle"><div>🔥</div></div><p>Trending</p></div>
 </div>
-
-<div class="feed">
 
 <div class="card">
 <div class="card-head"><div class="avatar">K</div><div><b>Dear Kamran</b><br><small style="color:#888">Trading • 2h ago</small></div></div>
@@ -69,9 +96,11 @@ body{margin:0;font-family:Arial;background:#0B0B0F;color:white}
 <div class="actions"><span>❤️</span><span>💬</span><span>↗️</span><span style="margin-left:auto">🔖</span></div>
 </div>
 
-<div class="about">
-<h2>About This Website</h2>
-<p>This website is made for simple learning about Trading, Money and Life in easy English. Modern blogs for modern people.</p>
+</div>
+
+<div class="rightbar">
+<div class="side-box"><b>About This Website</b><p>This website is made for simple learning about Trading, Money and Life in easy English. Modern blogs for modern people.</p></div>
+<div class="side-box"><b>Popular Blogs</b><p>1. What is Trading?<br>2. Gold Price<br>3. How This Website Was Made</p></div>
 </div>
 
 </div>
