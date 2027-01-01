@@ -4,400 +4,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dear Kamran | Premium Magazine</title>
-
+<title>The Scroll | Digital Magazine</title>
 <style>
 *{box-sizing:border-box}
-:root{
---bg:#08090d;
---panel:#14151c;
---border:#292a35;
---gold:#ffd369;
---muted:#a5a6b4;
-}
-body{
-margin:0;
-background:var(--bg);
-color:#fff;
-font-family:Arial,sans-serif;
-}
-button,input{font:inherit}
-button{cursor:pointer;color:inherit}
-button:focus-visible{outline:2px solid var(--gold)}
-header{
-position:sticky;top:0;z-index:20;
-display:flex;align-items:center;justify-content:space-between;
-padding:18px 5%;
-background:rgba(12,13,19,.92);
-backdrop-filter:blur(20px);
-border-bottom:1px solid var(--border);
-}
-.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}
-.logo span{color:var(--gold)}
-.tag{font-size:10px;letter-spacing:3px;color:var(--muted)}
-.search{
-background:#1c1d27;border:1px solid var(--border);
-border-radius:30px;padding:11px 16px;color:white;
-width:230px;
-}
-.layout{
-max-width:1500px;margin:auto;
-display:grid;grid-template-columns:210px minmax(0,1fr) 270px;
-gap:24px;padding:24px 3%;
-}
-nav button,.category{
-border:0;background:transparent;
-padding:13px 16px;border-radius:12px;
-text-align:left;color:var(--muted);
-}
-nav button{display:block;width:100%;margin:5px 0}
-nav button.active,.category.active{
-background:linear-gradient(120deg,#44361e,#24201b);
-color:var(--gold);
-}
-nav button:hover,.category:hover{background:#22232d}
-.sidebar-title{
-font-size:11px;letter-spacing:2px;
-color:var(--muted);padding:10px;
-}
-.hero{
-min-height:340px;border-radius:25px;
-position:relative;overflow:hidden;
-display:flex;flex-direction:column;justify-content:end;
-padding:30px;
-background:
-linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.15)),
-url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1400&q=85')
-center/cover;
-border:1px solid #51422b;
-}
-.badge{
-display:inline-block;align-self:start;
-background:var(--gold);color:#16110a;
-font-size:11px;font-weight:bold;
-padding:7px 12px;border-radius:20px;
-letter-spacing:1px;
-}
-.hero h1{
-font-size:clamp(30px,4vw,52px);
-line-height:1.08;margin:14px 0;
-letter-spacing:-2px;
-}
-.hero p{color:#ddd;line-height:1.5;margin:0 0 18px}
-.primary{
-background:var(--gold);color:#17130b;
-border:0;border-radius:30px;
-padding:12px 20px;font-weight:bold;
-align-self:start;
-}
-.categories{
-display:flex;gap:8px;overflow:auto;
-padding:20px 0;scrollbar-width:none;
-}
-.category{
-white-space:nowrap;border:1px solid var(--border);
-border-radius:25px;padding:10px 16px;
-}
-.section-head{
-display:flex;align-items:center;
-justify-content:space-between;margin:8px 0 18px;
-}
-.section-head h2{margin:0;font-size:25px}
-.feed{
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-gap:18px;
-}
-.card,.panel{
-background:var(--panel);
-border:1px solid var(--border);
-border-radius:20px;overflow:hidden;
-}
-.card{transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-4px);border-color:#80673a}
-.cover{
-height:175px;background-size:cover;
-background-position:center;position:relative;
-}
-.cover .badge{position:absolute;top:12px;left:12px}
-.content{padding:17px}
-.meta{color:var(--muted);font-size:12px}
-.content h3{font-size:21px;line-height:1.25;margin:10px 0}
-.content p{color:var(--muted);line-height:1.55;font-size:14px}
-.actions{
-display:flex;align-items:center;gap:8px;
-border-top:1px solid var(--border);padding:12px 15px;
-}
-.actions button,.small{
-background:#20212b;border:0;
-border-radius:10px;padding:8px 10px;
-}
-.actions button.on{color:var(--gold)}
-.read{margin-left:auto;color:var(--gold)!important}
-.panel{padding:20px;margin-bottom:16px}
-.panel h3{margin:0 0 14px}
-.panel p{color:var(--muted);line-height:1.6}
-.author{
-width:60px;height:60px;border-radius:50%;
-background:linear-gradient(135deg,#ffda72,#9b6021);
-display:grid;place-items:center;
-color:#16110a;font-size:28px;font-weight:bold;
-}
-.trend{
-padding:12px 0;border-bottom:1px solid var(--border);
-cursor:pointer;font-size:14px;line-height:1.5;
-}
-.trend b{color:var(--gold);margin-right:8px}
-dialog{
-background:var(--panel);color:white;
-border:1px solid var(--border);border-radius:22px;
-width:min(650px,94%);max-height:85vh;
-padding:24px;
-}
-dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}
-dialog p{line-height:1.7;color:#d1d1da}
-.close{float:right;background:#292a35;border:0;border-radius:50%;padding:9px 13px}
-.bottom{display:none}
-.empty{color:var(--muted);padding:30px}
-@media(max-width:1150px){
-.layout{grid-template-columns:180px minmax(0,1fr)}
-aside{display:none}
-}
-@media(max-width:750px){
-.layout{display:block;padding:14px 12px 85px}
-nav{display:none}
-header{padding:13px 14px;gap:8px}
-.logo{font-size:21px}
-.tag{display:none}
-.search{width:125px;font-size:13px}
-.hero{min-height:290px;padding:20px}
-.feed{grid-template-columns:1fr}
-.cover{height:200px}
-.bottom{
-display:flex;position:fixed;bottom:0;left:0;right:0;
-background:#14151c;border-top:1px solid var(--border);
-justify-content:space-around;padding:8px 0;
-z-index:30;
-}
-.bottom button{
-border:0;background:transparent;
-font-size:11px;color:var(--muted);
-}
-.bottom span{display:block;font-size:22px;margin-bottom:3px}
+body{margin:0;background:#101014;color:#f5f5f7;font-family:Arial,sans-serif}
+button,input,textarea{font:inherit}
+button,a{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:#15151c;border-bottom:1px solid #30303b;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:28px;font-weight:900;letter-spacing:-1.5px}
+.logo span{color:#c2ff45}
+.search{background:#25252f;color:white;border:1px solid #41414d;border-radius:25px;padding:10px 16px;width:220px}
+nav{display:flex;gap:9px;overflow:auto;padding:15px 5%;scrollbar-width:none}
+nav button{border:1px solid #383843;background:#202028;color:white;border-radius:30px;padding:10px 17px;white-space:nowrap}
+nav button.active{background:#c2ff45;color:#111;border-color:#c2ff45}
+main{max-width:1400px;margin:auto;padding:10px 5% 60px}
+.hero{min-height:380px;border-radius:26px;padding:36px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=85') center/cover;border:1px solid #383843}
+.tag{background:#c2ff45;color:#111;font-size:12px;font-weight:bold;padding:7px 12px;border-radius:20px;align-self:start}
+h1{font-size:clamp(36px,6vw,76px);letter-spacing:-3px;line-height:1.03;margin:15px 0}
+.hero p{color:#ddd;max-width:600px;line-height:1.6}
+.primary{border:0;background:#c2ff45;color:#111;border-radius:25px;padding:13px 22px;font-weight:bold;align-self:start}
+h2{font-size:28px;letter-spacing:-1px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#1b1b24;border:1px solid #33333e;border-radius:20px;overflow:hidden;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.cover{height:175px;background-size:cover;background-position:center;display:flex;align-items:end;padding:14px}
+.cover .tag{align-self:end}
+.content{padding:18px}
+.content h3{font-size:22px;line-height:1.25;margin:8px 0}
+.content p{color:#b6b6c4;line-height:1.5}
+.meta{font-size:12px;color:#aaa}
+.actions{display:flex;gap:8px;padding:0 18px 18px}
+.actions button,.tool button{background:#30303d;color:white;border:0;padding:10px 13px;border-radius:12px}
+.actions .read{margin-left:auto;color:#c2ff45}
+.tool{background:#1b1b24;border:1px solid #33333e;border-radius:20px;padding:22px;margin-top:20px}
+.tool input{background:#292934;border:1px solid #444;color:white;border-radius:10px;padding:12px;max-width:100%}
+.tool output{display:block;margin-top:12px;color:#c2ff45}
+dialog{background:#202028;color:white;border:1px solid #444;border-radius:22px;width:min(650px,94%);padding:24px}
+dialog::backdrop{background:#000b}
+dialog p{line-height:1.7;color:#ddd}
+.close{float:right;background:#333;color:white;border:0;border-radius:50%;padding:10px}
+footer{text-align:center;color:#aaa;border-top:1px solid #333;padding:24px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+header{padding:12px 4%}
+.logo{font-size:22px;white-space:nowrap}
+.search{width:135px;font-size:13px}
+.hero{padding:22px;min-height:300px}
+main{padding:8px 4% 40px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
-<div>
-<div class="logo">Dear <span>Kamran</span></div>
-<div class="tag">DIGITAL MAGAZINE</div>
-</div>
-<input class="search" id="search"
-placeholder="🔍 Search blogs..." aria-label="Search blogs">
+<a class="logo" href="#" onclick="filter('Home')">The <span>Scroll</span></a>
+<input id="search" class="search" placeholder="🔍 Search..." aria-label="Search articles">
 </header>
-
-<div class="layout">
-
-<nav id="nav">
-<div class="sidebar-title">EXPLORE</div>
-</nav>
-
+<nav id="nav"></nav>
 <main>
-<section class="hero">
-<span class="badge">★ EDITOR'S PICK</span>
-<h1>Learn Trading<br>From Zero</h1>
-<p>Simple knowledge. Real education. No fake promises.</p>
-<button class="primary" onclick="readBlog(0)">
-Read Featured Article →
-</button>
+<section class="hero" id="hero">
+<span class="tag">★ FEATURED STORY</span>
+<h1>Explore. Learn.<br>Level Up.</h1>
+<p>Discover AI, online skills, technology and smarter ways to live.</p>
+<button class="primary" onclick="read(0)">Explore Featured Story →</button>
 </section>
-
-<div class="categories" id="categories"></div>
-
-<div class="section-head">
-<h2 id="heading">Latest Articles</h2>
-<span class="meta">2027 EDITION</span>
-</div>
-
-<div class="feed" id="feed"></div>
+<h2 id="heading">Latest Stories</h2>
+<div class="grid" id="feed"></div>
+<section class="tool" id="tools">
+<h2>🛠️ Free Tools</h2>
+<h3>Percentage Calculator</h3>
+<input type="number" id="percent" placeholder="Percentage">
+<input type="number" id="amount" placeholder="Amount">
+<button onclick="calculate()">Calculate</button>
+<output id="result"></output>
+</section>
 </main>
-
-<aside>
-<div class="panel">
-<div class="author">K</div>
-<h3 style="margin-top:12px">Dear Kamran</h3>
-<span class="badge">AUTHOR</span>
-<p>Education about trading, money, gold and life in simple English.</p>
-</div>
-
-<div class="panel">
-<h3>🔥 Trending Blogs</h3>
-<div id="trending"></div>
-</div>
-
-<div class="panel">
-<h3>📚 Your Library</h3>
-<p>Save your favorite articles and read them later.</p>
-<button class="primary" onclick="filter('Saved')">Saved Blogs</button>
-</div>
-</aside>
-
-</div>
-
-<div class="bottom">
-<button onclick="filter('Home')"><span>🏠</span>Home</button>
-<button onclick="document.getElementById('search').focus()"><span>🔍</span>Search</button>
-<button onclick="filter('Trading')"><span>📈</span>Trading</button>
-<button onclick="filter('Saved')"><span>🔖</span>Saved</button>
-</div>
-
 <dialog id="reader">
 <button class="close" onclick="reader.close()">✕</button>
 <div id="article"></div>
 </dialog>
-
+<footer>© The Scroll · Learn something new every day.</footer>
 <script>
-const blogs=[
-{
-title:"What is Trading? Learn From Zero",
-category:"Trading",time:"5 min read",
-image:"photo-1611974789855-9c2a0a7236a3",
-desc:"A beginner-friendly guide to understanding financial markets.",
-body:"Trading means buying and selling assets in financial markets. Traders study price movements, market conditions and risk. Start by learning the basics and practicing with a demo account. Trading involves risk, and profits are never guaranteed."
-},
-{
-title:"Why Does Gold Price Go Up and Down?",
-category:"Gold",time:"4 min read",
-image:"photo-1610375461246-83df859d849d",
-desc:"Understand the dollar, interest rates and gold demand.",
-body:"Gold prices respond to supply, demand, interest rates and currency movements. Economic uncertainty can increase demand for gold. However, no single factor always determines its price."
-},
-{
-title:"How This Website Was Made",
-category:"Life",time:"6 min read",
-image:"photo-1498050108023-c5249f4df085",
-desc:"From zero knowledge to building a modern website.",
-body:"This website started with a simple idea: make learning accessible. HTML creates the structure, CSS designs the appearance, and JavaScript makes the website interactive."
-},
-{
-title:"Understanding Crypto Markets",
-category:"Crypto",time:"7 min read",
-image:"photo-1518546305927-5a555bb7020d",
-desc:"Explore digital assets and how crypto markets work.",
-body:"Cryptocurrencies are digital assets that use blockchain technology. Prices can change rapidly. Understand volatility, security and the risks before participating."
-},
-{
-title:"Money Management Basics",
-category:"Money",time:"5 min read",
-image:"photo-1579621970563-c55456a21e1b",
-desc:"Learn budgeting, saving and financial discipline.",
-body:"Money management begins with tracking income and expenses. Build a budget, prepare for emergencies and avoid unnecessary debt. Consistency matters more than quick results."
-},
-{
-title:"Build Better Daily Habits",
-category:"Life",time:"3 min read",
-image:"photo-1506784983877-45594efa4cbe",
-desc:"Small daily improvements can make a big difference.",
-body:"Start with one achievable habit. Connect it to an existing routine, track your progress and adjust when needed. Small consistent actions can create lasting change."
-}
+const posts=[
+{cat:"AI Tools",title:"Free AI Tools for Beginners",desc:"Explore useful AI tools for everyday work.",img:"photo-1677442136019-21780ecad995",body:"AI tools can help with writing, brainstorming and learning. Start with a free chatbot, practice asking clear questions and check its answers before using them."},
+{cat:"Online Earning",title:"How to Start Freelancing From Zero",desc:"A practical guide to building your first skill.",img:"photo-1498050108023-c5249f4df085",body:"Choose one skill such as design, writing or web development. Practice regularly, create a small portfolio and look for legitimate clients. Avoid jobs that demand upfront payment."},
+{cat:"Technology",title:"Smartphone Tips You Should Know",desc:"Simple settings for a better phone experience.",img:"photo-1511707171634-5f897ff02aa9",body:"Keep your phone updated, review app permissions and use a strong screen lock. Back up important photos and remove apps you no longer use."},
+{cat:"Free Courses",title:"Learn Digital Skills for Free",desc:"Start learning without spending money.",img:"photo-1523050854058-8df90110c9f1",body:"Start with free learning resources such as freeCodeCamp and Khan Academy. Pick a topic, study daily and build a small project to practice."},
+{cat:"Trending",title:"Why AI Is Changing the Way We Work",desc:"Explore the growing role of AI in daily work.",img:"photo-1485827404703-89b55fcc595e",body:"AI is changing how people write, research and organize tasks. Learning to use these tools responsibly can help you develop useful skills."},
+{cat:"Life Tips",title:"5 Habits for a More Productive Day",desc:"Small steps that make a big difference.",img:"photo-1506784983877-45594efa4cbe",body:"Plan your day, focus on one task at a time, take breaks, get enough sleep and review your progress each evening."}
 ];
-
-const tabs=["Home","Trading","Gold","Crypto","Money","Life","Saved"];
+const categories=["Home","AI Tools","Online Earning","Technology","Free Courses","Trending","Life Tips","Free Tools","Saved"];
 let current="Home";
-let saved=JSON.parse(localStorage.getItem("dk_saved")||"[]");
-let liked=JSON.parse(localStorage.getItem("dk_liked")||"[]");
+let saved=[];
+try{saved=JSON.parse(localStorage.getItem("scroll_saved")||"[]")}catch(e){}
 const feed=document.getElementById("feed");
-const reader=document.getElementById("reader");
 const search=document.getElementById("search");
-
-function image(b){
-return "https://images.unsplash.com/"+b.image+
-"?auto=format&fit=crop&w=900&q=80";
-}
-
-function filter(cat){
-current=cat;
-search.value="";
-render();
-window.scrollTo({top:0,behavior:"smooth"});
-}
-
+const reader=document.getElementById("reader");
+function pic(p){return "https://images.unsplash.com/"+p.img+"?auto=format&fit=crop&w=800&q=80"}
+function filter(c){current=c;search.value="";render()}
 function render(){
-document.getElementById("nav").innerHTML=
-'<div class="sidebar-title">EXPLORE</div>'+
-tabs.map(t=>`<button class="${current===t?'active':''}"
-onclick="filter('${t}')">${t==="Home"?"🏠":t==="Saved"?"🔖":"•"} ${t}</button>`).join("");
-
-document.getElementById("categories").innerHTML=
-tabs.map(t=>`<button class="category ${current===t?'active':''}"
-onclick="filter('${t}')">${t}</button>`).join("");
-
-document.getElementById("heading").textContent=
-current==="Home"?"Latest Articles":current+" Blogs";
-
-let q=search.value.toLowerCase().trim();
-let results=blogs.map((b,i)=>({...b,i})).filter(b=>
-(current==="Home"||
-(current==="Saved"?saved.includes(b.i):b.category===current))
-&& (b.title+" "+b.category+" "+b.desc).toLowerCase().includes(q));
-
-feed.innerHTML=results.map(b=>`
+document.getElementById("nav").innerHTML=categories.map(c=>`<button class="${current===c?"active":""}" onclick="filter('${c}')">${c}</button>`).join("");
+document.getElementById("hero").style.display=current==="Home"&&!search.value?"flex":"none";
+document.getElementById("tools").style.display=current==="Free Tools"?"block":"none";
+document.getElementById("heading").textContent=current==="Home"?"Latest Stories":current;
+let q=search.value.toLowerCase();
+let list=posts.map((p,i)=>({...p,i})).filter(p=>
+(current==="Home"||(current==="Saved"?saved.includes(p.i):p.cat===current))&&
+(p.title+" "+p.cat+" "+p.desc).toLowerCase().includes(q));
+feed.innerHTML=list.map(p=>`
 <article class="card">
-<div class="cover" style="background-image:url('${image(b)}')">
-<span class="badge">${b.category}</span>
-</div>
-<div class="content">
-<div class="meta">Dear Kamran • ${b.time}</div>
-<h3>${b.title}</h3>
-<p>${b.desc}</p>
-</div>
-<div class="actions">
-<button class="${liked.includes(b.i)?'on':''}"
-onclick="toggleLike(${b.i})">${liked.includes(b.i)?"❤️":"♡"}</button>
-<button class="${saved.includes(b.i)?'on':''}"
-onclick="toggleSave(${b.i})">${saved.includes(b.i)?"🔖":"♧"}</button>
-<button class="read" onclick="readBlog(${b.i})">Read →</button>
-</div>
-</article>`).join("")||'<div class="empty">No articles found.</div>';
+<div class="cover" style="background-image:linear-gradient(transparent,#0008),url('${pic(p)}')"><span class="tag">${p.cat}</span></div>
+<div class="content"><div class="meta">The Scroll • Editor's desk</div><h3>${p.title}</h3><p>${p.desc}</p></div>
+<div class="actions"><button onclick="save(${p.i})">${saved.includes(p.i)?"🔖 Saved":"＋ Save"}</button><button class="read" onclick="read(${p.i})">Read →</button></div>
+</article>`).join("")||(current==="Free Tools"?"":"<p>No stories found.</p>");
 }
-
-function toggleSave(i){
+function save(i){
 saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];
-localStorage.setItem("dk_saved",JSON.stringify(saved));
+try{localStorage.setItem("scroll_saved",JSON.stringify(saved))}catch(e){}
 render();
 }
-
-function toggleLike(i){
-liked=liked.includes(i)?liked.filter(x=>x!==i):[...liked,i];
-localStorage.setItem("dk_liked",JSON.stringify(liked));
-render();
-}
-
-function readBlog(i){
-const b=blogs[i];
+function read(i){
+const p=posts[i];
 document.getElementById("article").innerHTML=`
-<div class="cover" style="margin-top:30px;border-radius:15px;
-background-image:url('${image(b)}')"></div>
-<p><span class="badge">${b.category}</span></p>
-<h1>${b.title}</h1>
-<div class="meta">Dear Kamran • ${b.time}</div>
-<p>${b.body}</p>
-<button class="primary" onclick="toggleSave(${i})">🔖 Save Article</button>`;
+<img src="${pic(p)}" alt="" style="width:100%;border-radius:15px;margin-top:28px">
+<p>${p.cat} • The Scroll</p><h2>${p.title}</h2><p>${p.body}</p>`;
 reader.showModal();
 }
-
-search.addEventListener("input",()=>{
-current="Home";
-render();
-});
-
-document.getElementById("trending").innerHTML=
-blogs.slice(0,4).map((b,i)=>
-`<div class="trend" onclick="readBlog(${i})">
-<b>0${i+1}</b>${b.title}</div>`).join("");
-
+function calculate(){
+let p=document.getElementById("percent").value;
+let a=document.getElementById("amount").value;
+document.getElementById("result").textContent=p===""||a===""?"Enter both numbers.":"Result: "+(Number(p)*Number(a)/100).toLocaleString();
+}
+search.addEventListener("input",()=>{current="Home";render()});
 render();
 </script>
 </body>
