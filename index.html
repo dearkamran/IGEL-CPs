@@ -1,111 +1,404 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dear Kamran - Blogs</title>
+<title>Dear Kamran | Premium Magazine</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#0B0B0F;color:white}
-.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;position:sticky;top:0;background:rgba(11,11,15,0.95);border-bottom:1px solid #222;z-index:10}
-.logo{font-size:22px;font-weight:bold}
-.logo span{color:#FFD700}
-.main{display:flex;max-width:1200px;margin:auto;gap:20px;padding:0 16px}
-.leftbar{width:220px;padding-top:20px;display:block}
-.leftbar div{padding:12px 10px;font-size:17px;font-weight:bold;border-radius:10px}
-.leftbar .active{background:#1C1C22}
-.feed{flex:1;max-width:680px;margin:auto;padding:10px 0 90px}
-.rightbar{width:300px;padding-top:20px}
-.stories{display:flex;gap:14px;overflow-x:auto;padding:16px 0}
-.story{text-align:center;min-width:70px}
-.circle{width:64px;height:64px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#FFD700,#FF2E93,#7C3AED);margin:auto}
-.circle div{width:100%;height:100%;background:#16161D;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
-.story p{font-size:13px;margin:6px 0}
-.card{background:#16161D;border:1px solid #26262E;border-radius:20px;overflow:hidden;margin-bottom:22px;width:100%}
-.card-head{display:flex;align-items:center;gap:10px;padding:14px}
-.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(45deg,#FFD700,#FF2E93);display:flex;align-items:center;justify-content:center;font-weight:bold;color:black}
-.cover{height:220px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;text-align:center;padding:20px;width:100%}
-.c1{background:linear-gradient(135deg,#F59E0B,#EF4444)}
-.c2{background:linear-gradient(135deg,#10B981,#0EA5E9)}
-.c3{background:linear-gradient(135deg,#7C3AED,#EC4899)}
-.body{padding:16px}
-.body h2{margin:0 0 8px;font-size:21px}
-.body p{color:#C9C9D1;line-height:1.6}
-.actions{display:flex;gap:22px;padding:0 16px 16px;font-size:20px}
-.read{background:#FFD700;color:black;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
-.side-box{background:#16161D;border:1px solid #26262E;border-radius:20px;padding:18px;margin-bottom:16px;line-height:1.6}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#0B0B0F;border-top:1px solid #222;display:none;justify-content:space-around;padding:14px;font-size:22px;z-index:10}
-
-@media(max-width:1000px){
-.leftbar{display:none}
-.rightbar{display:none}
-.feed{max-width:100%}
+:root{
+--bg:#08090d;
+--panel:#14151c;
+--border:#292a35;
+--gold:#ffd369;
+--muted:#a5a6b4;
 }
-@media(max-width:700px){
-.bottom{display:flex}
-.feed{padding-bottom:90px}
-.cover{height:190px;font-size:24px}
+body{
+margin:0;
+background:var(--bg);
+color:#fff;
+font-family:Arial,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus-visible{outline:2px solid var(--gold)}
+header{
+position:sticky;top:0;z-index:20;
+display:flex;align-items:center;justify-content:space-between;
+padding:18px 5%;
+background:rgba(12,13,19,.92);
+backdrop-filter:blur(20px);
+border-bottom:1px solid var(--border);
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}
+.logo span{color:var(--gold)}
+.tag{font-size:10px;letter-spacing:3px;color:var(--muted)}
+.search{
+background:#1c1d27;border:1px solid var(--border);
+border-radius:30px;padding:11px 16px;color:white;
+width:230px;
+}
+.layout{
+max-width:1500px;margin:auto;
+display:grid;grid-template-columns:210px minmax(0,1fr) 270px;
+gap:24px;padding:24px 3%;
+}
+nav button,.category{
+border:0;background:transparent;
+padding:13px 16px;border-radius:12px;
+text-align:left;color:var(--muted);
+}
+nav button{display:block;width:100%;margin:5px 0}
+nav button.active,.category.active{
+background:linear-gradient(120deg,#44361e,#24201b);
+color:var(--gold);
+}
+nav button:hover,.category:hover{background:#22232d}
+.sidebar-title{
+font-size:11px;letter-spacing:2px;
+color:var(--muted);padding:10px;
+}
+.hero{
+min-height:340px;border-radius:25px;
+position:relative;overflow:hidden;
+display:flex;flex-direction:column;justify-content:end;
+padding:30px;
+background:
+linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.15)),
+url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1400&q=85')
+center/cover;
+border:1px solid #51422b;
+}
+.badge{
+display:inline-block;align-self:start;
+background:var(--gold);color:#16110a;
+font-size:11px;font-weight:bold;
+padding:7px 12px;border-radius:20px;
+letter-spacing:1px;
+}
+.hero h1{
+font-size:clamp(30px,4vw,52px);
+line-height:1.08;margin:14px 0;
+letter-spacing:-2px;
+}
+.hero p{color:#ddd;line-height:1.5;margin:0 0 18px}
+.primary{
+background:var(--gold);color:#17130b;
+border:0;border-radius:30px;
+padding:12px 20px;font-weight:bold;
+align-self:start;
+}
+.categories{
+display:flex;gap:8px;overflow:auto;
+padding:20px 0;scrollbar-width:none;
+}
+.category{
+white-space:nowrap;border:1px solid var(--border);
+border-radius:25px;padding:10px 16px;
+}
+.section-head{
+display:flex;align-items:center;
+justify-content:space-between;margin:8px 0 18px;
+}
+.section-head h2{margin:0;font-size:25px}
+.feed{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:18px;
+}
+.card,.panel{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:20px;overflow:hidden;
+}
+.card{transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:#80673a}
+.cover{
+height:175px;background-size:cover;
+background-position:center;position:relative;
+}
+.cover .badge{position:absolute;top:12px;left:12px}
+.content{padding:17px}
+.meta{color:var(--muted);font-size:12px}
+.content h3{font-size:21px;line-height:1.25;margin:10px 0}
+.content p{color:var(--muted);line-height:1.55;font-size:14px}
+.actions{
+display:flex;align-items:center;gap:8px;
+border-top:1px solid var(--border);padding:12px 15px;
+}
+.actions button,.small{
+background:#20212b;border:0;
+border-radius:10px;padding:8px 10px;
+}
+.actions button.on{color:var(--gold)}
+.read{margin-left:auto;color:var(--gold)!important}
+.panel{padding:20px;margin-bottom:16px}
+.panel h3{margin:0 0 14px}
+.panel p{color:var(--muted);line-height:1.6}
+.author{
+width:60px;height:60px;border-radius:50%;
+background:linear-gradient(135deg,#ffda72,#9b6021);
+display:grid;place-items:center;
+color:#16110a;font-size:28px;font-weight:bold;
+}
+.trend{
+padding:12px 0;border-bottom:1px solid var(--border);
+cursor:pointer;font-size:14px;line-height:1.5;
+}
+.trend b{color:var(--gold);margin-right:8px}
+dialog{
+background:var(--panel);color:white;
+border:1px solid var(--border);border-radius:22px;
+width:min(650px,94%);max-height:85vh;
+padding:24px;
+}
+dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}
+dialog p{line-height:1.7;color:#d1d1da}
+.close{float:right;background:#292a35;border:0;border-radius:50%;padding:9px 13px}
+.bottom{display:none}
+.empty{color:var(--muted);padding:30px}
+@media(max-width:1150px){
+.layout{grid-template-columns:180px minmax(0,1fr)}
+aside{display:none}
+}
+@media(max-width:750px){
+.layout{display:block;padding:14px 12px 85px}
+nav{display:none}
+header{padding:13px 14px;gap:8px}
+.logo{font-size:21px}
+.tag{display:none}
+.search{width:125px;font-size:13px}
+.hero{min-height:290px;padding:20px}
+.feed{grid-template-columns:1fr}
+.cover{height:200px}
+.bottom{
+display:flex;position:fixed;bottom:0;left:0;right:0;
+background:#14151c;border-top:1px solid var(--border);
+justify-content:space-around;padding:8px 0;
+z-index:30;
+}
+.bottom button{
+border:0;background:transparent;
+font-size:11px;color:var(--muted);
+}
+.bottom span{display:block;font-size:22px;margin-bottom:3px}
 }
 </style>
 </head>
+
 <body>
 
-<div class="top">
+<header>
+<div>
 <div class="logo">Dear <span>Kamran</span></div>
-<div>🔍 &nbsp; 🔔</div>
+<div class="tag">DIGITAL MAGAZINE</div>
+</div>
+<input class="search" id="search"
+placeholder="🔍 Search blogs..." aria-label="Search blogs">
+</header>
+
+<div class="layout">
+
+<nav id="nav">
+<div class="sidebar-title">EXPLORE</div>
+</nav>
+
+<main>
+<section class="hero">
+<span class="badge">★ EDITOR'S PICK</span>
+<h1>Learn Trading<br>From Zero</h1>
+<p>Simple knowledge. Real education. No fake promises.</p>
+<button class="primary" onclick="readBlog(0)">
+Read Featured Article →
+</button>
+</section>
+
+<div class="categories" id="categories"></div>
+
+<div class="section-head">
+<h2 id="heading">Latest Articles</h2>
+<span class="meta">2027 EDITION</span>
 </div>
 
-<div class="main">
+<div class="feed" id="feed"></div>
+</main>
 
-<div class="leftbar">
-<div class="active">🏠 Home</div>
-<div>📈 Trading</div>
-<div>🥇 Gold</div>
-<div>💰 Money</div>
-<div>🌿 Life</div>
-<div>🔖 Saved</div>
+<aside>
+<div class="panel">
+<div class="author">K</div>
+<h3 style="margin-top:12px">Dear Kamran</h3>
+<span class="badge">AUTHOR</span>
+<p>Education about trading, money, gold and life in simple English.</p>
 </div>
 
-<div class="feed">
-
-<div class="stories">
-<div class="story"><div class="circle"><div>📈</div></div><p>Trading</p></div>
-<div class="story"><div class="circle"><div>🥇</div></div><p>Gold</p></div>
-<div class="story"><div class="circle"><div>💰</div></div><p>Money</p></div>
-<div class="story"><div class="circle"><div>🌿</div></div><p>Life</p></div>
-<div class="story"><div class="circle"><div>🔥</div></div><p>Trending</p></div>
+<div class="panel">
+<h3>🔥 Trending Blogs</h3>
+<div id="trending"></div>
 </div>
 
-<div class="card">
-<div class="card-head"><div class="avatar">K</div><div><b>Dear Kamran</b><br><small style="color:#888">Trading • 2h ago</small></div></div>
-<div class="cover c1">What is Trading?</div>
-<div class="body"><h2>What is Trading? Learn From Zero</h2><p>Trading means buying and selling in the market. Learn it in simple English, step by step, with no fake promises.</p><button class="read">Read Full Blog</button></div>
-<div class="actions"><span>❤️</span><span>💬</span><span>↗️</span><span style="margin-left:auto">🔖</span></div>
+<div class="panel">
+<h3>📚 Your Library</h3>
+<p>Save your favorite articles and read them later.</p>
+<button class="primary" onclick="filter('Saved')">Saved Blogs</button>
 </div>
-
-<div class="card">
-<div class="card-head"><div class="avatar">K</div><div><b>Dear Kamran</b><br><small style="color:#888">Gold • 5h ago</small></div></div>
-<div class="cover c2">Gold Price</div>
-<div class="body"><h2>Why Does Gold Price Go Up And Down?</h2><p>Dollar, news, war and demand. The simple reason behind gold price, explained in 2 minutes.</p><button class="read">Read Full Blog</button></div>
-<div class="actions"><span>❤️</span><span>💬</span><span>↗️</span><span style="margin-left:auto">🔖</span></div>
-</div>
-
-<div class="card">
-<div class="card-head"><div class="avatar">K</div><div><b>Dear Kamran</b><br><small style="color:#888">Life • 1d ago</small></div></div>
-<div class="cover c3">My Journey</div>
-<div class="body"><h2>How This Website Was Made</h2><p>From zero knowledge to a live website on the internet. This is the full journey.</p><button class="read">Read Full Blog</button></div>
-<div class="actions"><span>❤️</span><span>💬</span><span>↗️</span><span style="margin-left:auto">🔖</span></div>
-</div>
+</aside>
 
 </div>
 
-<div class="rightbar">
-<div class="side-box"><b>About This Website</b><p>This website is made for simple learning about Trading, Money and Life in easy English. Modern blogs for modern people.</p></div>
-<div class="side-box"><b>Popular Blogs</b><p>1. What is Trading?<br>2. Gold Price<br>3. How This Website Was Made</p></div>
+<div class="bottom">
+<button onclick="filter('Home')"><span>🏠</span>Home</button>
+<button onclick="document.getElementById('search').focus()"><span>🔍</span>Search</button>
+<button onclick="filter('Trading')"><span>📈</span>Trading</button>
+<button onclick="filter('Saved')"><span>🔖</span>Saved</button>
 </div>
 
+<dialog id="reader">
+<button class="close" onclick="reader.close()">✕</button>
+<div id="article"></div>
+</dialog>
+
+<script>
+const blogs=[
+{
+title:"What is Trading? Learn From Zero",
+category:"Trading",time:"5 min read",
+image:"photo-1611974789855-9c2a0a7236a3",
+desc:"A beginner-friendly guide to understanding financial markets.",
+body:"Trading means buying and selling assets in financial markets. Traders study price movements, market conditions and risk. Start by learning the basics and practicing with a demo account. Trading involves risk, and profits are never guaranteed."
+},
+{
+title:"Why Does Gold Price Go Up and Down?",
+category:"Gold",time:"4 min read",
+image:"photo-1610375461246-83df859d849d",
+desc:"Understand the dollar, interest rates and gold demand.",
+body:"Gold prices respond to supply, demand, interest rates and currency movements. Economic uncertainty can increase demand for gold. However, no single factor always determines its price."
+},
+{
+title:"How This Website Was Made",
+category:"Life",time:"6 min read",
+image:"photo-1498050108023-c5249f4df085",
+desc:"From zero knowledge to building a modern website.",
+body:"This website started with a simple idea: make learning accessible. HTML creates the structure, CSS designs the appearance, and JavaScript makes the website interactive."
+},
+{
+title:"Understanding Crypto Markets",
+category:"Crypto",time:"7 min read",
+image:"photo-1518546305927-5a555bb7020d",
+desc:"Explore digital assets and how crypto markets work.",
+body:"Cryptocurrencies are digital assets that use blockchain technology. Prices can change rapidly. Understand volatility, security and the risks before participating."
+},
+{
+title:"Money Management Basics",
+category:"Money",time:"5 min read",
+image:"photo-1579621970563-c55456a21e1b",
+desc:"Learn budgeting, saving and financial discipline.",
+body:"Money management begins with tracking income and expenses. Build a budget, prepare for emergencies and avoid unnecessary debt. Consistency matters more than quick results."
+},
+{
+title:"Build Better Daily Habits",
+category:"Life",time:"3 min read",
+image:"photo-1506784983877-45594efa4cbe",
+desc:"Small daily improvements can make a big difference.",
+body:"Start with one achievable habit. Connect it to an existing routine, track your progress and adjust when needed. Small consistent actions can create lasting change."
+}
+];
+
+const tabs=["Home","Trading","Gold","Crypto","Money","Life","Saved"];
+let current="Home";
+let saved=JSON.parse(localStorage.getItem("dk_saved")||"[]");
+let liked=JSON.parse(localStorage.getItem("dk_liked")||"[]");
+const feed=document.getElementById("feed");
+const reader=document.getElementById("reader");
+const search=document.getElementById("search");
+
+function image(b){
+return "https://images.unsplash.com/"+b.image+
+"?auto=format&fit=crop&w=900&q=80";
+}
+
+function filter(cat){
+current=cat;
+search.value="";
+render();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function render(){
+document.getElementById("nav").innerHTML=
+'<div class="sidebar-title">EXPLORE</div>'+
+tabs.map(t=>`<button class="${current===t?'active':''}"
+onclick="filter('${t}')">${t==="Home"?"🏠":t==="Saved"?"🔖":"•"} ${t}</button>`).join("");
+
+document.getElementById("categories").innerHTML=
+tabs.map(t=>`<button class="category ${current===t?'active':''}"
+onclick="filter('${t}')">${t}</button>`).join("");
+
+document.getElementById("heading").textContent=
+current==="Home"?"Latest Articles":current+" Blogs";
+
+let q=search.value.toLowerCase().trim();
+let results=blogs.map((b,i)=>({...b,i})).filter(b=>
+(current==="Home"||
+(current==="Saved"?saved.includes(b.i):b.category===current))
+&& (b.title+" "+b.category+" "+b.desc).toLowerCase().includes(q));
+
+feed.innerHTML=results.map(b=>`
+<article class="card">
+<div class="cover" style="background-image:url('${image(b)}')">
+<span class="badge">${b.category}</span>
 </div>
+<div class="content">
+<div class="meta">Dear Kamran • ${b.time}</div>
+<h3>${b.title}</h3>
+<p>${b.desc}</p>
+</div>
+<div class="actions">
+<button class="${liked.includes(b.i)?'on':''}"
+onclick="toggleLike(${b.i})">${liked.includes(b.i)?"❤️":"♡"}</button>
+<button class="${saved.includes(b.i)?'on':''}"
+onclick="toggleSave(${b.i})">${saved.includes(b.i)?"🔖":"♧"}</button>
+<button class="read" onclick="readBlog(${b.i})">Read →</button>
+</div>
+</article>`).join("")||'<div class="empty">No articles found.</div>';
+}
 
-<div class="bottom"><span>🏠</span><span>🔍</span><span>➕</span><span>📚</span><span>👤</span></div>
+function toggleSave(i){
+saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];
+localStorage.setItem("dk_saved",JSON.stringify(saved));
+render();
+}
 
+function toggleLike(i){
+liked=liked.includes(i)?liked.filter(x=>x!==i):[...liked,i];
+localStorage.setItem("dk_liked",JSON.stringify(liked));
+render();
+}
+
+function readBlog(i){
+const b=blogs[i];
+document.getElementById("article").innerHTML=`
+<div class="cover" style="margin-top:30px;border-radius:15px;
+background-image:url('${image(b)}')"></div>
+<p><span class="badge">${b.category}</span></p>
+<h1>${b.title}</h1>
+<div class="meta">Dear Kamran • ${b.time}</div>
+<p>${b.body}</p>
+<button class="primary" onclick="toggleSave(${i})">🔖 Save Article</button>`;
+reader.showModal();
+}
+
+search.addEventListener("input",()=>{
+current="Home";
+render();
+});
+
+document.getElementById("trending").innerHTML=
+blogs.slice(0,4).map((b,i)=>
+`<div class="trend" onclick="readBlog(${i})">
+<b>0${i+1}</b>${b.title}</div>`).join("");
+
+render();
+</script>
 </body>
 </html>
